@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lisbon Guide</title>
+<style>
+  * { box-sizing: border-box; margin:0; padding:0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f7f3ee;
+    color: #2b2b2b;
+    padding-bottom: 40px;
+  }
+  header {
+    background: linear-gradient(135deg, #ff6f3c, #ffb347);
+    color: white;
+    padding: 24px 16px 16px;
+    text-align: center;
+  }
+  header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 4px;
+  }
+  header p {
+    font-size: 0.95rem;
+    opacity: 0.9;
+  }
+  .support-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.18);
+    border: 1.5px solid rgba(255,255,255,0.5);
+    border-radius: 30px;
+    padding: 8px 16px;
+    margin-top: 14px;
+    text-decoration: none;
+    color: white;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .support-banner:hover {
+    background: rgba(255,255,255,0.3);
+  }
+  .support-banner span.heart {
+    font-size: 1rem;
+  }
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  .lang-switch button {
+    border: none;
+    background: rgba(255,255,255,0.25);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .lang-switch button.active, .lang-switch button:hover {
+    background: white;
+    color: #ff6f3c;
+  }
+  .categories {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    padding: 16px;
+    position: sticky;
+    top: 0;
+    background: #f7f3ee;
+    z-index: 10;
+    border-bottom: 1px solid #eee;
+  }
+  .categories button {
+    flex: 0 0 auto;
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 2px solid #ff6f3c;
+    background: white;
+    color: #ff6f3c;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+  .categories button.active {
+    background: #ff6f3c;
+    color: white;
+  }
+  main {
+    padding: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .category-section {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .category-section.active {
+    display: flex;
+  }
+  .card {
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    padding: 16px;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .card-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #f0ece6;
+  }
+  .card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+    color: #2b2b2b;
+  }
+  .card p {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+  .card-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .card-links a {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: opacity 0.2s;
+    min-width: 120px;
+  }
+  .card-links a:hover { opacity: 0.85; }
+  .btn-instagram {
+    background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+    color: white;
+  }
+  .btn-maps {
+    background: #4285F4;
+    color: white;
+  }
+  .empty-msg {
+    text-align: center;
+    color: #999;
+    padding: 40px 0;
+    font-size: 0.95rem;
+  }
+  footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 0.8rem;
+    color: #aaa;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="title">Lisbon Guide</h1>
+  <p id="subtitle">My personal recommendations for tourists</p>
+  <a href="https://www.instagram.com/replicant_nolan" target="_blank" rel="noopener" class="support-banner">
+    <span class="heart">🎬</span>
+    <span id="support-text">Support me — not with tips, but with a follow. I dream of making videos!</span>
+  </a>
+  <div class="lang-switch">
+    <button data-lang="en" class="active">EN</button>
+    <button data-lang="pt">PT</button>
+    <button data-lang="de">DE</button>
+    <button data-lang="es">ES</button>
+    <button data-lang="zh">中文</button>
+  </div>
+</header>
+
+<div class="categories" id="categoryNav">
+  <!-- categories injected by JS -->
+</div>
+
+<main id="content">
+  <!-- category sections injected by JS -->
+</main>
+
+<footer>
+  Made with ❤️ for Lisbon explorers
+</footer>
+
+<script>
+/* =========================================================
+   1. UI TRANSLATIONS (interface text)
+   ========================================================= */
+const ui = {
+  en: { title: "Lisbon Guide", subtitle: "My personal recommendations for tourists", empty: "More recommendations coming soon!", support: "Support me — not with tips, but with a follow. I dream of making videos!" },
+  pt: { title: "Guia de Lisboa", subtitle: "As minhas recomendações pessoais para turistas", empty: "Mais recomendações em breve!", support: "Apoia-me — não com gorjetas, mas com um follow. Sonho fazer vídeos!" },
+  de: { title: "Lissabon Guide", subtitle: "Meine persönlichen Empfehlungen für Touristen", empty: "Bald gibt es weitere Empfehlungen!", support: "Unterstütz mich — nicht mit Trinkgeld, sondern mit einem Follow. Ich träume davon, Videos zu machen!" },
+  es: { title: "Guía de Lisboa", subtitle: "Mis recomendaciones personales para turistas", empty: "¡Pronto más recomendaciones!", support: "Apóyame — no con propinas, sino con un follow. ¡Sueño con hacer vídeos!" },
+  zh: { title: "里斯本指南", subtitle: "我为游客提供的个人推荐", empty: "更多推荐即将推出！", support: "支持我——不用给小费，关注我就好。我梦想拍摄视频！" }
+};
+
+/* =========================================================
+   2. CATEGORIES
+   ========================================================= */
+const categories = [
+  { id: "cafes",    en: "Cafés",         pt: "Cafés",            de: "Cafés",          es: "Cafeterías",       zh: "咖啡馆" },
+  { id: "restaurants", en: "Restaurants", pt: "Restaurantes",     de: "Restaurants",    es: "Restaurantes",     zh: "餐厅" },
+  { id: "bars",     en: "Bars",          pt: "Bares",            de: "Bars",           es: "Bares",            zh: "酒吧" },
+  { id: "beauty",   en: "Beauty Salons", pt: "Salões de Beleza", de: "Schönheitssalons", es: "Salones de Belleza", zh: "美容沙龙" },
+  { id: "secret",   en: "Secret Spots",  pt: "Locais Secretos",  de: "Geheimtipps",    es: "Lugares Secretos", zh: "秘密地点" }
+];
+
+/* =========================================================
+   3. PLACES DATA (EDIT THIS SECTION WITH YOUR REAL PLACES)
+   Each place needs:
+     - category: matches category id above
+     - name: { en, pt, de, es, zh }
+     - desc: { en, pt, de, es, zh }
+     - instagram: full URL or "" if none
+     - maps: Google Maps URL or "" if none
+     - logo: path/URL to logo image, or "" for no logo
+   ========================================================= */
+const places = [
+  {
+    category: "cafes",
+    name: { en: "11:11", pt: "11:11", de: "11:11", es: "11:11", zh: "11:11" },
+    desc: {
+      en: "Cozy café with a relaxed vibe — a great spot to unwind with a coffee.",
+      pt: "Café acolhedor com ambiente descontraído — ótimo para relaxar com um café.",
+      de: "Gemütliches Café mit entspannter Atmosphäre — perfekt, um bei einem Kaffee zu entspannen.",
+      es: "Café acogedor con ambiente relajado — ideal para desconectar con un café.",
+      zh: "氛围轻松的舒适咖啡馆——喝杯咖啡放松的好地方。"
+    },
+    instagram: "https://www.instagram.com/onze.onze.cafe",
+    maps: "https://www.google.com/maps/search/?api=1&query=R.+dos+Jer%C3%B3nimos+14D,+Lisboa",
+    logo: ""
+  },
+  {
+    category: "cafes",
+    name: { en: "Heim", pt: "Heim", de: "Heim", es: "Heim", zh: "Heim" },
+    desc: {
+      en: "Charming café perfect for breakfast or a quiet coffee break.",
+      pt: "Café encantador, perfeito para o pequeno-almoço ou uma pausa tranquila para um café.",
+      de: "Charmantes Café, perfekt für ein Frühstück oder eine ruhige Kaffeepause.",
+      es: "Café encantador, perfecto para el desayuno o una pausa tranquila.",
+      zh: "迷人的咖啡馆，适合早餐或安静的咖啡时光。"
+    },
+    instagram: "https://www.instagram.com/heimcafe.lisbon",
+    maps: "https://www.google.com/maps/search/?api=1&query=R.+Santos-O-Velho+2,+Lisboa",
+    logo: ""
+  },
+  {
+    category: "restaurants",
+    name: { en: "Kefi", pt: "Kefi", de: "Kefi", es: "Kefi", zh: "Kefi" },
+    desc: {
+      en: "Friendly neighborhood café with great coffee and a welcoming atmosphere.",
+      pt: "Café de bairro acolhedor com ótimo café e ambiente convidativo.",
+      de: "Freundliches Nachbarschaftscafé mit gutem Kaffee und einladender Atmosphäre.",
+      es: "Café de barrio acogedor con buen café y ambiente agradable.",
+      zh: "友好的社区咖啡馆，咖啡品质出色，氛围温馨。"
+    },
+    instagram: "https://www.instagram.com/kefi.lisbon",
+    maps: "https://www.google.com/maps/search/?api=1&query=Cal%C3%A7ada+da+Estrela+187,+Lisboa",
+    logo: ""
+  },
+  {
+    category: "cafes",
+    name: { en: "Copenhagen Coffee Lab", pt: "Copenhagen Coffee Lab", de: "Copenhagen Coffee Lab", es: "Copenhagen Coffee Lab", zh: "Copenhagen Coffee Lab" },
+    desc: {
+      en: "Specialty coffee spot with great pastries and a calm atmosphere — perfect for a slow morning.",
+      pt: "Cafeteria especializada com excelentes pastéis e ambiente calmo — perfeito para uma manhã tranquila.",
+      de: "Specialty-Coffee-Shop mit tollem Gebäck und ruhiger Atmosphäre — perfekt für einen entspannten Morgen.",
+      es: "Cafetería de especialidad con excelentes pasteles y ambiente tranquilo — perfecta para una mañana relajada.",
+      zh: "精品咖啡馆，糕点出色，氛围安静——适合悠闲的早晨。"
+    },
+    instagram: "https://www.instagram.com/cphcoffeelab/",
+    maps: "https://maps.google.com/?q=Copenhagen+Coffee+Lab+Lisbon",
+    logo: ""
+  },
+  {
+    category: "cafes",
+    name: { en: "Layers", pt: "Layers", de: "Layers", es: "Layers", zh: "Layers" },
+    desc: {
+      en: "Trendy spot with a great menu and stylish interior — perfect for a relaxed meal.",
+      pt: "Espaço moderno com um ótimo menu e interior elegante — perfeito para uma refeição descontraída.",
+      de: "Trendiger Ort mit toller Speisekarte und stilvollem Interieur — perfekt für ein entspanntes Essen.",
+      es: "Lugar de moda con excelente menú e interior elegante — perfecto para una comida relajada.",
+      zh: "时尚场所，菜单丰富，室内设计精致——享用悠闲餐点的好去处。"
+    },
+    instagram: "https://www.instagram.com/thelayers.lisbon",
+    maps: "https://www.google.com/maps/search/?api=1&query=Av.+Ant%C3%B3nio+Augusto+de+Aguiar+23B,+Lisboa",
+    logo: ""
+  },
+  {
+    category: "cafes",
+    name: { en: "Dear Breakfast", pt: "Dear Breakfast", de: "Dear Breakfast", es: "Dear Breakfast", zh: "Dear Breakfast" },
+    desc: {
+      en: "One of Lisbon's most iconic brunch spots — minimal black-and-white interiors with vaulted ceilings, and an all-day breakfast menu. Multiple locations across the city.",
+      pt: "Um dos brunches mais icónicos de Lisboa — interiores minimalistas em preto e branco com tetos abobadados, e menu de pequeno-almoço o dia todo. Vários locais pela cidade.",
+      de: "Einer der bekanntesten Brunch-Orte Lissabons — minimalistisches Schwarz-Weiß-Interieur mit Gewölbedecken und ganztägigem Frühstücksmenü. Mehrere Standorte in der Stadt.",
+      es: "Uno de los lugares de brunch más icónicos de Lisboa — interiores minimalistas en blanco y negro con techos abovedados, y menú de desayuno todo el día. Varias ubicaciones por la ciudad.",
+      zh: "里斯本最具代表性的brunch地点之一——黑白极简风格搭配拱形天花板，全天供应早餐菜单。城中设有多家分店。"
+    },
+    instagram: "https://www.instagram.com/dearbreakfast/",
+    maps: "https://www.google.com/maps/search/?api=1&query=Dear+Breakfast+Lisboa",
+    logo: ""
+  },
+  {
+    category: "cafes",
+    name: { en: "Hygge Kaffe", pt: "Hygge Kaffe", de: "Hygge Kaffe", es: "Hygge Kaffe", zh: "Hygge Kaffe" },
+    desc: {
+      en: "Cozy Scandinavian-inspired café with plants, soft lighting and a relaxed 'hygge' vibe — great for matcha, cinnamon rolls and a slow brunch.",
+      pt: "Café acolhedor de inspiração escandinava, com plantas, luz suave e ambiente 'hygge' relaxante — ótimo para matcha, cinnamon rolls e um brunch tranquilo.",
+      de: "Gemütliches, skandinavisch inspiriertes Café mit Pflanzen, sanftem Licht und entspannter 'Hygge'-Atmosphäre — perfekt für Matcha, Zimtschnecken und einen ruhigen Brunch.",
+      es: "Acogedor café de inspiración escandinava con plantas, luz suave y ambiente 'hygge' relajado — ideal para matcha, rollos de canela y un brunch tranquilo.",
+      zh: "北欧风情温馨咖啡馆，绿植环绕、灯光柔和，洋溢着\"hygge\"悠闲氛围——抹茶、肉桂卷和慢悠悠的brunch首选。"
+    },
+    instagram: "https://www.instagram.com/hyggekaffe/",
+    maps: "https://www.google.com/maps/search/?api=1&query=R.+dos+Fanqueiros+53,+Lisboa",
+    logo: ""
+  },
+  {
+    category: "cafes",
+    name: { en: "The Folks", pt: "The Folks", de: "The Folks", es: "The Folks", zh: "The Folks" },
+    desc: {
+      en: "Award-winning specialty coffee and brunch chain, ranked among the world's top 100 coffee shops — with several cozy locations across Chiado, Alfama, Santos and Belém.",
+      pt: "Cadeia premiada de café de especialidade e brunch, classificada entre as 100 melhores cafeterias do mundo — com várias localizações acolhedoras em Chiado, Alfama, Santos e Belém.",
+      de: "Preisgekrönte Specialty-Coffee- und Brunch-Kette, unter den weltweit besten 100 Coffeeshops gelistet — mit mehreren gemütlichen Standorten in Chiado, Alfama, Santos und Belém.",
+      es: "Cadena premiada de café de especialidad y brunch, entre las 100 mejores cafeterías del mundo — con varias ubicaciones acogedoras en Chiado, Alfama, Santos y Belém.",
+      zh: "屡获殊荣的精品咖啡与brunch连锁品牌，曾入选全球百大咖啡馆——在Chiado、Alfama、Santos和Belém均设有温馨分店。"
+    },
+    instagram: "https://www.instagram.com/thefolkslisbon/",
+    maps: "https://www.google.com/maps/search/?api=1&query=R.+dos+Sapateiros+111,+Lisboa",
+    logo: ""
+  },
+  {
+    category: "cafes",
+    name: { en: "Amélia Lisboa", pt: "Amélia Lisboa", de: "Amélia Lisboa", es: "Amélia Lisboa", zh: "Amélia Lisboa" },
+    desc: {
+      en: "One of Lisbon's most photogenic brunch cafés in Campo de Ourique — pink interiors, a secret garden terrace, all-day brunch with eggs Benedict, pancakes and specialty coffee.",
+      pt: "Um dos cafés de brunch mais fotogénicos de Lisboa em Campo de Ourique — interiores cor-de-rosa, esplanada de jardim secreto, brunch todo o dia com ovos Benedict, panquecas e café de especialidade.",
+      de: "Eines der fotogenischsten Brunch-Cafés Lissabons in Campo de Ourique — rosafarbenes Interieur, geheimer Garten-Terasse, ganztägiger Brunch mit Eggs Benedict, Pancakes und Specialty Coffee.",
+      es: "Uno de los cafés de brunch más fotogénicos de Lisboa en Campo de Ourique — interiores rosas, terraza jardín secreto, brunch todo el día con huevos Benedict, pancakes y café de especialidad.",
+      zh: "里斯本Campo de Ourique最上镜的brunch咖啡馆之一——粉色室内设计、秘密花园露台，全天供应班尼迪克蛋、薄饼与精品咖啡。"
+    },
+    instagram: "https://www.instagram.com/amelialisboacafe/",
+    maps: "https://www.google.com/maps/search/?api=1&query=R.+Ferreira+Borges+101,+Lisboa",
+    logo: ""
+  },
+  {
+    category: "restaurants",
+    name: { en: "Time Out Market", pt: "Mercado da Ribeira (Time Out)", de: "Time Out Market", es: "Time Out Market", zh: "Time Out Market" },
+    desc: {
+      en: "Food hall with the city's best chefs under one roof — great for trying many local dishes at once.",
+      pt: "Mercado gastronómico com os melhores chefs da cidade — ótimo para provar vários pratos locais.",
+      de: "Markthalle mit den besten Köchen der Stadt — ideal, um viele lokale Gerichte auf einmal zu probieren.",
+      es: "Mercado gastronómico con los mejores chefs de la ciudad — ideal para probar varios platos locales.",
+      zh: "汇集城市顶级厨师的美食广场——一次品尝多种当地美食的好去处。"
+    },
+    instagram: "https://www.instagram.com/timeoutmarketlisboa/",
+    maps: "https://maps.google.com/?q=Time+Out+Market+Lisbon",
+    logo: ""
+  },
+  {
+    category: "bars",
+    name: { en: "Pensão Amor", pt: "Pensão Amor", de: "Pensão Amor", es: "Pensão Amor", zh: "Pensão Amor" },
+    desc: {
+      en: "Quirky former brothel turned bar with eccentric decor and live music nights.",
+      pt: "Antigo bordel transformado em bar excêntrico com decoração peculiar e noites de música ao vivo.",
+      de: "Ehemaliges Bordell, heute eine schrullige Bar mit ausgefallener Deko und Live-Musik.",
+      es: "Antiguo burdel convertido en bar excéntrico con decoración peculiar y noches de música en vivo.",
+      zh: "由旧妓院改造的独特酒吧，装饰别致，常有现场音乐表演。"
+    },
+    instagram: "https://www.instagram.com/pensaoamor/",
+    maps: "https://maps.google.com/?q=Pensão+Amor+Lisbon",
+    logo: ""
+  },
+  {
+    category: "bars",
+    name: { en: "Sino Bar", pt: "Sino Bar", de: "Sino Bar", es: "Sino Bar", zh: "Sino Bar" },
+    desc: {
+      en: "Stylish bar with great cocktails and a vibrant evening atmosphere.",
+      pt: "Bar elegante com ótimos cocktails e ambiente animado à noite.",
+      de: "Stilvolle Bar mit großartigen Cocktails und lebhafter Abendatmosphäre.",
+      es: "Bar elegante con excelentes cócteles y ambiente animado por la noche.",
+      zh: "时尚酒吧，鸡尾酒出色，夜晚氛围活跃。"
+    },
+    instagram: "https://www.instagram.com/sino_bar",
+    maps: "https://www.google.com/maps/search/?api=1&query=Pra%C3%A7a+das+Flores+6,+Lisboa",
+    logo: ""
+  },
+  {
+    category: "bars",
+    name: { en: "Pinch Bar", pt: "Pinch Bar", de: "Pinch Bar", es: "Pinch Bar", zh: "Pinch Bar" },
+    desc: {
+      en: "Cozy seafood bistro and bar with creative cocktails, brioche rolls and a lively vibe.",
+      pt: "Bistrô e bar de marisco acolhedor com cocktails criativos, brioches e ambiente animado.",
+      de: "Gemütliche Seafood-Bistro-Bar mit kreativen Cocktails, Brioche-Sandwiches und lebendiger Atmosphäre.",
+      es: "Acogedor bistró de mariscos y bar con cócteles creativos, brioches y ambiente animado.",
+      zh: "温馨的海鲜小馆兼酒吧，鸡尾酒创意十足，还有美味布里欧修三明治，氛围热闹。"
+    },
+    instagram: "https://www.instagram.com/pinch.lisbon",
+    maps: "https://www.google.com/maps/search/?api=1&query=R.+Andrade+Corvo+27D,+Lisboa",
+    logo: ""
+  },
+  {
+    category: "bars",
+    name: { en: "Red Frog", pt: "Red Frog", de: "Red Frog", es: "Red Frog", zh: "Red Frog" },
+    desc: {
+      en: "A sultry speakeasy near Avenida da Liberdade, frequently ranked among the World's 50 Best Bars — candlelit tables, jazz soundtrack and expertly crafted cocktails.",
+      pt: "Um speakeasy sedutor perto da Avenida da Liberdade, frequentemente classificado entre os 50 Melhores Bares do Mundo — mesas à luz de velas, trilha de jazz e cocktails impecáveis.",
+      de: "Eine verführerische Speakeasy-Bar nahe der Avenida da Liberdade, regelmäßig unter den World's 50 Best Bars — Tische bei Kerzenlicht, Jazz-Soundtrack und meisterhafte Cocktails.",
+      es: "Un seductor speakeasy cerca de Avenida da Liberdade, frecuentemente entre los 50 Mejores Bares del Mundo — mesas con velas, banda sonora de jazz y cócteles impecables.",
+      zh: "位于自由大道附近的迷人speakeasy酒吧，常入选\"世界50大最佳酒吧\"——烛光餐桌、爵士配乐与精湛鸡尾酒。"
+    },
+    instagram: "https://www.instagram.com/redfrogspeakeasy/",
+    maps: "https://www.google.com/maps/search/?api=1&query=Pra%C3%A7a+da+Alegria+66B,+Lisboa",
+    logo: ""
+  },
+  {
+    category: "bars",
+    name: { en: "Sneaky Sip", pt: "Sneaky Sip", de: "Sneaky Sip", es: "Sneaky Sip", zh: "Sneaky Sip" },
+    desc: {
+      en: "Hidden neon-lit speakeasy in Príncipe Real — get the monthly password from their Instagram, then enjoy inventive cocktails with unusual ingredients and a fun, funky vibe.",
+      pt: "Speakeasy escondido com luzes neon no Príncipe Real — obtenha a senha mensal no Instagram e aproveite cocktails criativos com ingredientes inusuais e ambiente divertido.",
+      de: "Versteckte, neonbeleuchtete Speakeasy-Bar im Príncipe Real — das monatliche Passwort gibt's auf Instagram, dann gibt's kreative Cocktails mit ungewöhnlichen Zutaten und coole Vibes.",
+      es: "Speakeasy escondido con luces de neón en Príncipe Real — consigue la contraseña mensual en Instagram y disfruta de cócteles creativos con ingredientes inusuales y ambiente divertido.",
+      zh: "隐藏在Príncipe Real的霓虹灯地下酒吧——在Instagram上获取每月密码，畅享创意鸡尾酒与趣味十足的氛围。"
+    },
+    instagram: "https://www.instagram.com/sneakysiplisbon/",
+    maps: "https://www.google.com/maps/search/?api=1&query=R.+de+Gustavo+de+Matos+Sequeira+42A,+Lisboa",
+    logo: ""
+  },
+  {
+    category: "restaurants",
+    name: { en: "Mona Verde", pt: "Mona Verde", de: "Mona Verde", es: "Mona Verde", zh: "Mona Verde" },
+    desc: {
+      pt: "Bar animado com ótimas bebidas e ambiente amigável, ideal para uma noite fora.",
+      de: "Lebhafte Bar mit guten Drinks und freundlicher Atmosphäre — ideal für einen Abend.",
+      es: "Bar animado con buenas bebidas y ambiente agradable, ideal para una noche fuera.",
+      zh: "充满活力的酒吧，饮品出色，氛围友好，适合外出的夜晚。"
+    },
+    instagram: "https://www.instagram.com/monaverdelisboa",
+    maps: "https://www.google.com/maps/search/?api=1&query=Rua+Castilho+14C,+Lisboa",
+    logo: ""
+  },
+  {
+    category: "restaurants",
+    name: { en: "Pomme Eatery", pt: "Pomme Eatery", de: "Pomme Eatery", es: "Pomme Eatery", zh: "Pomme Eatery" },
+    desc: {
+      en: "Trendy sharing-plates bistro in Príncipe Real — Eastern European influences meet local Portuguese ingredients. Must-try: chicken lollipops, courgette with burrata, natural wines and tap cider.",
+      pt: "Bistrô de pratos partilhados em Príncipe Real — influências do Leste Europeu com ingredientes portugueses. Imperdível: frango lollipop, courgette com burrata, vinhos naturais e cidra de pressão.",
+      de: "Trendiges Sharing-Bistro im Príncipe Real — osteuropäische Einflüsse treffen auf lokale portugiesische Zutaten. Unbedingt probieren: Chicken Lollipops, Zucchini mit Burrata, Naturweine und Fassmost.",
+      es: "Bistró de platos para compartir en Príncipe Real — influencias del Este Europeo con ingredientes portugueses. Imprescindibles: chicken lollipops, calabacín con burrata, vinos naturales y sidra de barril.",
+      zh: "位于Príncipe Real的时髦共享餐盘餐厅——东欧风味融合本地葡萄牙食材。必点：鸡肉棒棒糖、布拉塔夏南瓜、自然酒与桶装苹果酒。"
+    },
+    instagram: "https://www.instagram.com/pomme_eatery/",
+    maps: "https://www.google.com/maps/search/?api=1&query=R.+Nova+de+S%C3%A3o+Mamede+18,+Lisboa",
+    logo: ""
+  },
+  {
+    category: "restaurants",
+    name: { en: "Javá", pt: "Javá", de: "Javá", es: "Javá", zh: "Javá" },
+    desc: {
+      en: "Vibrant Mediterranean char-grilled restaurant with a stunning rooftop terrace overlooking the Tagus river and Praça Dom Luís I — great food and one of the best views in Baixa.",
+      pt: "Restaurante mediterrânico de grelhados vibrante com uma deslumbrante esplanada rooftop com vista para o Tejo e a Praça Dom Luís I — boa comida e uma das melhores vistas da Baixa.",
+      de: "Lebendiges mediterranes Grillrestaurant mit atemberaubender Rooftop-Terrasse mit Blick auf den Tejo und die Praça Dom Luís I — tolles Essen und einer der besten Ausblicke in der Baixa.",
+      es: "Vibrante restaurante mediterráneo de parrilla con una impresionante terraza rooftop con vistas al Tajo y a la Praça Dom Luís I — buena comida y una de las mejores vistas de la Baixa.",
+      zh: "充满活力的地中海烧烤餐厅，天台露台俯瞰太加斯河与Dom Luís I广场——美食与绝佳景致兼备，是Baixa最具魅力的去处之一。"
+    },
+    instagram: "https://www.instagram.com/java_lisboa/",
+    maps: "https://www.google.com/maps/search/?api=1&query=Pra%C3%A7a+Dom+Lu%C3%ADs+I+30,+Lisboa",
+    logo: ""
+  },
+  {
+    category: "restaurants",
+    name: { en: "Belcanto", pt: "Belcanto", de: "Belcanto", es: "Belcanto", zh: "Belcanto" },
+    desc: {
+      en: "Two-Michelin-star restaurant by chef José Avillez — a refined journey through contemporary Portuguese cuisine in the heart of Chiado.",
+      pt: "Restaurante com duas estrelas Michelin do chef José Avillez — uma viagem refinada pela cozinha portuguesa contemporânea, no coração do Chiado.",
+      de: "Restaurant mit zwei Michelin-Sternen von Chefkoch José Avillez — eine raffinierte Reise durch die zeitgenössische portugiesische Küche im Herzen von Chiado.",
+      es: "Restaurante con dos estrellas Michelin del chef José Avillez — un refinado recorrido por la cocina portuguesa contemporánea en el corazón de Chiado.",
+      zh: "主厨José Avillez主理的米其林二星餐厅——在希亚多核心区体验精致的现代葡萄牙料理之旅。"
+    },
+    instagram: "https://www.instagram.com/belcanto_joseavillez/",
+    maps: "https://www.google.com/maps/search/?api=1&query=R.+Serpa+Pinto+10A,+Lisboa",
+    logo: ""
+  },
+  {
+    category: "restaurants",
+    name: { en: "Fifty Seconds", pt: "Fifty Seconds", de: "Fifty Seconds", es: "Fifty Seconds", zh: "Fifty Seconds" },
+    desc: {
+      en: "Two-Michelin-star restaurant 120m above the city in Vasco da Gama Tower, with seafood-focused tasting menus by chef Rui Silvestre and panoramic views.",
+      pt: "Restaurante com duas estrelas Michelin a 120m de altura na Torre Vasco da Gama, com menus de degustação focados em marisco do chef Rui Silvestre e vistas panorâmicas.",
+      de: "Restaurant mit zwei Michelin-Sternen, 120m über der Stadt im Vasco-da-Gama-Turm, mit meeresfrüchtebasierten Degustationsmenüs von Chefkoch Rui Silvestre und Panoramablick.",
+      es: "Restaurante con dos estrellas Michelin a 120m de altura en la Torre Vasco da Gama, con menús degustación centrados en mariscos del chef Rui Silvestre y vistas panorámicas.",
+      zh: "位于达伽马塔120米高处的米其林二星餐厅，主厨Rui Silvestre以海鲜为主打的品鉴菜单，配以全景views。"
+    },
+    instagram: "https://www.instagram.com/fiftysecondsexperience/",
+    maps: "https://www.google.com/maps/search/?api=1&query=Torre+Vasco+da+Gama,+Cais+das+Naus,+Lisboa",
+    logo: ""
+  },
+  {
+    category: "bars",
+    name: { en: "Park Rooftop Bar", pt: "Park Rooftop Bar", de: "Park Rooftop Bar", es: "Park Rooftop Bar", zh: "Park Rooftop Bar" },
+    desc: {
+      en: "Lisbon's most iconic rooftop — a hidden garden bar on top of a parking garage in Bairro Alto, with sweeping views toward the 25 de Abril Bridge.",
+      pt: "O rooftop mais icónico de Lisboa — um bar-jardim escondido no topo de um parque de estacionamento no Bairro Alto, com vistas amplas para a Ponte 25 de Abril.",
+      de: "Lissabons bekanntester Rooftop — eine versteckte Gartenbar auf dem Dach eines Parkhauses im Bairro Alto mit weitem Blick auf die Brücke 25 de Abril.",
+      es: "El rooftop más icónico de Lisboa — un bar jardín escondido en la azotea de un aparcamiento en Bairro Alto, con vistas amplias hacia el puente 25 de Abril.",
+      zh: "里斯本最具标志性的天台——藏在Bairro Alto一座停车场顶层的花园酒吧，可远眺4月25日大桥。"
+    },
+    instagram: "https://www.instagram.com/park_lisbon/",
+    maps: "https://www.google.com/maps/search/?api=1&query=Calçada+do+Combro+58,+Lisboa",
+    logo: ""
+  },
+  {
+    category: "restaurants",
+    name: { en: "ATTIKO Lisbon", pt: "ATTIKO Lisbon", de: "ATTIKO Lisbon", es: "ATTIKO Lisbon", zh: "ATTIKO Lisbon" },
+    desc: {
+      en: "Contemporary Japanese restaurant and rooftop lounge with stylish design and one of the best sunset views in the city.",
+      pt: "Restaurante japonês contemporâneo e rooftop lounge com design elegante e uma das melhores vistas do pôr do sol da cidade.",
+      de: "Zeitgenössisches japanisches Restaurant und Rooftop-Lounge mit stilvollem Design und einem der besten Sonnenuntergangsblicke der Stadt.",
+      es: "Restaurante japonés contemporáneo y rooftop lounge con diseño elegante y una de las mejores vistas del atardecer de la ciudad.",
+      zh: "现代日式餐厅与天台酒廊，设计时尚，是城中观赏日落的绝佳地点之一。"
+    },
+    instagram: "https://www.instagram.com/attikolisbon/",
+    maps: "https://www.google.com/maps/search/?api=1&query=ATTIKO+Lisbon",
+    logo: ""
+  },
+  {
+    category: "beauty",
+    name: { en: "Sobolieva Brow Bar", pt: "Sobolieva Brow Bar", de: "Sobolieva Brow Bar", es: "Sobolieva Brow Bar", zh: "Sobolieva Brow Bar" },
+    desc: {
+      en: "Beauty salon specializing in eyebrow shaping and styling — quick and professional.",
+      pt: "Salão de beleza especializado em design de sobrancelhas — rápido e profissional.",
+      de: "Beauty-Salon spezialisiert auf Augenbrauenformung — schnell und professionell.",
+      es: "Salón de belleza especializado en diseño de cejas — rápido y profesional.",
+      zh: "专注眉形设计的美容沙龙——快捷专业。"
+    },
+    instagram: "https://www.instagram.com/sobolieva_browbar.lisboa",
+    maps: "https://www.google.com/maps/search/?api=1&query=R.+da+Bela+Vista+%C3%A0+Lapa+26,+Lisboa",
+    logo: ""
+  },
+  {
+    category: "beauty",
+    name: { en: "MA Studio", pt: "MA Studio", de: "MA Studio", es: "MA Studio", zh: "MA Studio" },
+    desc: {
+      en: "Aesthetic beauty studio in Lisbon — professional treatments in a stylish, intimate setting.",
+      pt: "Estúdio de beleza estético em Lisboa — tratamentos profissionais num ambiente elegante e intimista.",
+      de: "Ästhetisches Beauty-Studio in Lissabon — professionelle Behandlungen in stilvollem, intimem Ambiente.",
+      es: "Estudio de belleza estético en Lisboa — tratamientos profesionales en un entorno elegante e íntimo.",
+      zh: "里斯本时尚美容工作室——在精致私密的环境中享受专业护理服务。"
+    },
+    instagram: "https://www.instagram.com/mastudiolisbon/",
+    maps: "https://www.google.com/maps/search/?api=1&query=MA+Studio+Lisbon",
+    logo: ""
+  },
+  {
+    category: "beauty",
+    name: { en: "Laser Waves Clinic", pt: "Laser Waves Clinic", de: "Laser Waves Clinic", es: "Laser Waves Clinic", zh: "Laser Waves Clinic" },
+    desc: {
+      en: "Professional aesthetic laser clinic in Lisbon — skin treatments, laser hair removal and cosmetic procedures in a modern, caring environment.",
+      pt: "Clínica estética laser profissional em Lisboa — tratamentos de pele, depilação a laser e procedimentos cosméticos num ambiente moderno e cuidado.",
+      de: "Professionelle ästhetische Laserklinik in Lissabon — Hautbehandlungen, Laserhaarentfernung und kosmetische Eingriffe in modernem, fürsorglichem Umfeld.",
+      es: "Clínica estética láser profesional en Lisboa — tratamientos de piel, depilación láser y procedimientos cosméticos en un entorno moderno y atento.",
+      zh: "里斯本专业美容激光诊所——皮肤护理、激光脱毛及美容疗程，环境现代温馨。"
+    },
+    instagram: "https://www.instagram.com/laser.waves.clinic/",
+    maps: "https://www.google.com/maps/search/?api=1&query=Laser+Waves+Clinic+Lisboa",
+    logo: ""
+  },
+  {
+    category: "secret",
+    name: { en: "Miradouro da Graça", pt: "Miradouro da Graça", de: "Miradouro da Graça", es: "Miradouro da Graça", zh: "Miradouro da Graça" },
+    desc: {
+      en: "Lesser-known viewpoint with stunning sunset views over the city, away from the crowds.",
+      pt: "Miradouro pouco conhecido com vistas deslumbrantes do pôr do sol sobre a cidade, longe das multidões.",
+      de: "Wenig bekannter Aussichtspunkt mit atemberaubendem Sonnenuntergang über der Stadt — abseits der Menschenmassen.",
+      es: "Mirador poco conocido con impresionantes vistas del atardecer sobre la ciudad, lejos de las multitudes.",
+      zh: "鲜为人知的观景点，可欣赏城市壮丽日落，远离人群。"
+    },
+    instagram: "",
+    maps: "https://maps.google.com/?q=Miradouro+da+Graça+Lisbon",
+    logo: ""
+  },
+  {
+    category: "secret",
+    name: { en: "Palácio do Grilo", pt: "Palácio do Grilo", de: "Palácio do Grilo", es: "Palácio do Grilo", zh: "Palácio do Grilo" },
+    desc: {
+      en: "A 350-year-old baroque palace turned immersive restaurant-theatre in Beato — staff are actors, rooms have frescoes, and the garden is magical. Madonna celebrated her birthday here. One of Lisbon's most extraordinary secrets.",
+      pt: "Um palácio barroco de 350 anos transformado em restaurante-teatro imersivo no Beato — o staff são atores, as salas têm afrescos e o jardim é mágico. A Madonna celebrou aqui o seu aniversário. Um dos segredos mais extraordinários de Lisboa.",
+      de: "Ein 350 Jahre altes Barockpalais als immersives Restaurant-Theater in Beato — die Mitarbeiter sind Schauspieler, die Räume haben Fresken und der Garten ist magisch. Madonna feierte hier ihren Geburtstag. Eines von Lissabons außergewöhnlichsten Geheimnissen.",
+      es: "Un palacio barroco de 350 años convertido en restaurante-teatro inmersivo en Beato — el personal son actores, las salas tienen frescos y el jardín es mágico. Madonna celebró aquí su cumpleaños. Uno de los secretos más extraordinarios de Lisboa.",
+      zh: "贝亚图区一座拥有350年历史的巴洛克宫殿，化身沉浸式餐厅剧场——员工皆为演员，厅室满是壁画，花园如梦似幻。麦当娜曾在此庆生。里斯本最不寻常的秘密之一。"
+    },
+    instagram: "https://www.instagram.com/palaciodogrilo/",
+    maps: "https://www.google.com/maps/search/?api=1&query=Cal%C3%A7ada+do+Duque+de+Laf%C3%B5es+1,+Lisboa",
+    logo: ""
+  }
+];
+
+/* =========================================================
+   4. RENDER LOGIC
+   ========================================================= */
+let currentLang = "en";
+let currentCategory = categories[0].id;
+
+function render() {
+  // Header text
+  document.getElementById("title").textContent = ui[currentLang].title;
+  document.getElementById("subtitle").textContent = ui[currentLang].subtitle;
+  document.getElementById("support-text").textContent = ui[currentLang].support;
+
+  // Category nav
+  const nav = document.getElementById("categoryNav");
+  nav.innerHTML = "";
+  categories.forEach(cat => {
+    const btn = document.createElement("button");
+    btn.textContent = cat[currentLang];
+    btn.dataset.cat = cat.id;
+    if (cat.id === currentCategory) btn.classList.add("active");
+    btn.onclick = () => { currentCategory = cat.id; render(); };
+    nav.appendChild(btn);
+  });
+
+  // Content sections
+  const content = document.getElementById("content");
+  content.innerHTML = "";
+
+  categories.forEach(cat => {
+    const section = document.createElement("div");
+    section.className = "category-section" + (cat.id === currentCategory ? " active" : "");
+
+    const items = places.filter(p => p.category === cat.id);
+
+    if (items.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty-msg";
+      empty.textContent = ui[currentLang].empty;
+      section.appendChild(empty);
+    } else {
+      items.forEach(place => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const header = document.createElement("div");
+        header.className = "card-header";
+
+        if (place.logo) {
+          const img = document.createElement("img");
+          img.src = place.logo;
+          img.alt = place.name[currentLang];
+          img.className = "card-logo";
+          header.appendChild(img);
+        }
+
+        const h3 = document.createElement("h3");
+        h3.textContent = place.name[currentLang];
+        header.appendChild(h3);
+        card.appendChild(header);
+
+        const p = document.createElement("p");
+        p.textContent = place.desc[currentLang];
+        card.appendChild(p);
+
+        const links = document.createElement("div");
+        links.className = "card-links";
+
+        if (place.instagram) {
+          const a = document.createElement("a");
+          a.href = place.instagram;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.className = "btn-instagram";
+          a.textContent = "📷 Instagram";
+          links.appendChild(a);
+        }
+
+        if (place.maps) {
+          const a = document.createElement("a");
+          a.href = place.maps;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.className = "btn-maps";
+          a.textContent = "📍 Google Maps";
+          links.appendChild(a);
+        }
+
+        card.appendChild(links);
+        section.appendChild(card);
+      });
+    }
+
+    content.appendChild(section);
+  });
+}
+
+/* Language switch buttons */
+document.querySelectorAll(".lang-switch button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".lang-switch button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentLang = btn.dataset.lang;
+    render();
+  });
+});
+
+render();
+</script>
+
+</body>
+</html>
